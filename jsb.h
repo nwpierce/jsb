@@ -86,7 +86,7 @@ typedef struct {
 	size_t depth;
 
 	/* maximum json parser depth */
-	const size_t maxdepth;
+	size_t maxdepth;
 
 	/* remaining fields are for internal use */
 	uint32_t code;
