@@ -9,7 +9,10 @@
 #include"jsb.h"
 
 #include<sys/types.h>
+#include<stdlib.h>
+#ifdef __linux__
 #include<alloca.h>
+#endif
 
 #ifdef NDEBUG
 #define assert(cond) ((void)0)
@@ -399,7 +402,7 @@ done:
 PRIVATE size_t __attribute__((const)) _jsb_units(size_t maxdepth);
 JSB_API size_t __attribute__((const))  jsb_units(size_t maxdepth){ return _jsb_units(maxdepth); }
 PRIVATE size_t __attribute__((const)) _jsb_units(size_t maxdepth){
-	const size_t bc = ((maxdepth == (size_t)-1 ? JSB_DEFAULT_STACK_BYTES : maxdepth) + 7) / 8;
+	const size_t bc = maxdepth == (size_t)-1 ? JSB_DEFAULT_STACK_BYTES : ((maxdepth) + 7) / 8;
 	return (JSB_SIZE + bc + sizeof(jsb_unit_t) - 1) / sizeof(jsb_unit_t);
 }
 
